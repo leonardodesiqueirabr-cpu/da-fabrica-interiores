@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ProductCard } from "@/components/product-card";
@@ -9,6 +10,12 @@ import { getHomepageContent } from "@/lib/data/homepage";
 import { buildWhatsAppUrl, WHATSAPP_STORE_INFO_MESSAGE } from "@/lib/utils/whatsapp";
 
 const whatsappPhone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "351915783035";
+
+export const metadata: Metadata = {
+  title: { absolute: "Da Fábrica Interiores | Mobiliário e estofos" },
+  description:
+    "Explore a nossa coleção de sofás, camas, colchões e mobiliário de sala. Encontre as peças que melhor se adaptam à sua casa.",
+};
 
 export default async function HomePage() {
   const catalog = await getPublishedCatalogData();
